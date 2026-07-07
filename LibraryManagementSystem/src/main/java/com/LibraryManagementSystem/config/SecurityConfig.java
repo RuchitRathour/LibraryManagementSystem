@@ -18,25 +18,25 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
 
                 .authorizeHttpRequests(auth -> auth
-                        // 👇 login page sab ke liye open
+                        
                         .requestMatchers("/login").permitAll()
 
-                        // 👇 dashboard
+                        
                         .requestMatchers("/dashboard").hasAnyRole("USER", "ADMIN")
 
-                        // 👇 GET → USER + ADMIN (sirf dekh sakte hain)
+                        
                         .requestMatchers(HttpMethod.GET, "/books")
                         .hasAnyRole("USER", "ADMIN")
 
-                        // 👇 POST → ADMIN ONLY (add book)
+                       
                         .requestMatchers(HttpMethod.POST, "/books")
                         .hasRole("ADMIN")
 
-                        // 👇 PUT → ADMIN ONLY (issue/return)
+                        
                         .requestMatchers(HttpMethod.PUT, "/books/**")
                         .hasRole("ADMIN")
 
-                        // 👇 baaki sab secure
+                       
                         .anyRequest().authenticated()
                 )
 
@@ -54,7 +54,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // 👤 USERS
+    
     @Bean
     public UserDetailsService userDetailsService() {
 
